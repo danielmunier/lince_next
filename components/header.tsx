@@ -3,8 +3,8 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import Logo from '@/app/assets/logo.png';
 import Link from 'next/link';
+import { Button } from './ui/button';
 
 const routes = [
   { href: "/", label: "Home" },
@@ -38,30 +38,37 @@ const Header = () => {
   return (
     <header
       id="header"
-      className={`fixed top-0 left-0 w-full px-4 py-3 transition-colors duration-300 ${isScrolled ? "bg-black/80 backdrop-blur-md" : "bg-transparent"
+      className={`fixed top-0 left-0 w-full px-4 py-3 transition-all duration-300 z-50 ${isScrolled ? "bg-black/80 backdrop-blur-md" : "bg-transparent"
         }`}
     >
       <div className="flex justify-between items-center max-w-7xl mx-auto">
         <div className="flex items-center space-x-3">
           <Link href={"/"}>
-            <Image src={Logo} width={150} alt="Logo" />
+        
+            <Image
+              src={"/assets/logo.png"}
+              width={200}
+              height={200}
+              alt="Logo"
+              className="relative z-10"
+              priority
+            />
           </Link>
-
         </div>
 
-        <button
+        <Button
           className="text-white lg:hidden"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Toggle Menu"
         >
           {isMenuOpen ? "✖" : "☰"}
-        </button>
+        </Button>
 
         <nav
           className={`flex-col lg:flex-row lg:flex ${isMenuOpen ? "flex" : "hidden"
-            } lg:space-x-6 lg:items-center`}
+            } lg:space-x-6 lg:items-center absolute lg:relative top-full left-0 w-full lg:w-auto bg-black/90 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none lg:shadow-none shadow-lg`}
         >
-          <ul className="flex flex-col lg:flex-row lg:space-x-6 space-y-4 lg:space-y-0">
+          <ul className="flex flex-col lg:flex-row lg:space-x-6 space-y-4 lg:space-y-0 p-4 lg:p-0">
             {routes.map((route, index) => (
               <li key={index}>
                 {route.href.startsWith("#") ? (
