@@ -1,0 +1,3 @@
+# Node 22: Tailwind 4 e Next 15 não rodam no Node antigo do painel do Netlify.
+[build.environment]
+  NODE_VERSION = "22"
