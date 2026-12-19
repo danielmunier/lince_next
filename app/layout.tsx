@@ -1,14 +1,20 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
-const inter = Inter({
-  variable: "--font-inter",
+
+import type { Metadata } from "next";
+import { Barlow, Barlow_Condensed } from "next/font/google";
+import { Providers } from "@/components/providers";
+
+// Barlow: desenhada a partir de placas de sinalização. O tema do Astryx lê estas variáveis.
+const barlow = Barlow({
+  variable: "--font-barlow",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const interMono = Inter({
-  variable: "--font-inter",
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -99,9 +105,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-br">
-      <body className={`flex flex-col min-h-screen antialiased ${inter.variable} ${interMono.variable}`}>
-        {children}
+    <html
+      lang="pt-BR"
+      className={`${barlow.variable} ${barlowCondensed.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Liga as animações de entrada antes da primeira pintura, para não piscar. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.dataset.motion='on'" }} />
+      </head>
+      <body>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
