@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/private/',
     },
-    sitemap: 'https://lincecorporate.com/sitemap.xml',
+    sitemap: 'https://lincecorporate.com.br/sitemap.xml',
   }
 }

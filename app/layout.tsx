@@ -55,31 +55,24 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://lincecorporate.com'),
+  metadataBase: new URL('https://lincecorporate.com.br'),
   alternates: {
     canonical: '/',
   },
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
-    url: 'https://lincecorporate.com',
+    url: 'https://lincecorporate.com.br',
     title: 'Lince Corporate - Empresas Especializadas',
     description: 'A Lince Corporate é constituída por empresas especializadas em diversas áreas de negócios, incluindo aeronáutica, consultoria empresarial, equipamentos médicos e imobiliária.',
     siteName: 'Lince Corporate',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Lince Corporate - Empresas especializadas em diversas áreas de negócios',
-      },
-    ],
+    // A imagem vem de app/opengraph-image.png (convenção de arquivo do Next).
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Lince Corporate - Empresas Especializadas',
     description: 'A Lince Corporate é constituída por empresas especializadas em diversas áreas de negócios, incluindo aeronáutica, consultoria empresarial, equipamentos médicos e imobiliária.',
-    images: ['/og-image.jpg'],
+    // A imagem vem de app/twitter-image.png.
   },
   robots: {
     index: true,

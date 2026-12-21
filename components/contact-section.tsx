@@ -113,7 +113,7 @@ export function ContactSection() {
                 </Link>
               </ContactRow>
             ) : null}
-            <ContactRow icon={Phone} label="Telefones">
+            <ContactRow icon={Phone} label={contact.phones.length > 1 ? 'Telefones' : 'Telefone'}>
               <VStack gap={1}>
                 {contact.phones.map((p) => (
                   <Link key={p.tel} href={`tel:${p.tel}`} hasUnderline>

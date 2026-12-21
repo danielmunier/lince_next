@@ -77,7 +77,6 @@ export const contact = {
   // E-mail novo ainda não definido. Enquanto for null, o site esconde o e-mail e o formulário.
   email: null as string | null,
   phones: [
-    {label: '+55 21 96731-5536', tel: '+5521967315536'},
     {label: '+55 21 97804-9339', tel: '+5521978049339'},
   ],
 } as const;

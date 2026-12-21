@@ -34,8 +34,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
                   <Image
                     src="/assets/logo.png"
                     alt=""
-                    width={517}
-                    height={142}
+                    width={233}
+                    height={64}
+                    quality={95}
                     priority
                     className="h-12 w-auto md:h-16"
                   />
